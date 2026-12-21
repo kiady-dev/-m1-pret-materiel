@@ -1,4 +1,4 @@
 -manambotra depot public git
 -asiana dossier "journal"
 -io depot io dia asina dossier par seance
--journaliser l'utilisation de l'IA
+-journaliser l'utilisation de l'IAf
