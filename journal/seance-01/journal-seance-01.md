@@ -84,10 +84,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : 3 / 2
+- **Essai seul avant le prompt** (durée, résultat) : 
+ - **Réponse retenue** (résumé) : 
 - **Réponse rejetée ou modifiée**, avec la raison :
 - **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
 - **Apprentissage** (une phrase, avec vos mots) :
