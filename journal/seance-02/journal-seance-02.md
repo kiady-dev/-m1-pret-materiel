@@ -43,7 +43,22 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : le comportement reste le meme, meme si on lance plusieurs fois car le script schema.sql efface les donnees avant de les inserer
+PDO::ERRMODE_EXCEPTION indique à PDO de déclencher une exception lorsqu'une erreur SQL ou une erreur de connexion survient.
+
+Cela permet de détecter les problèmes, de les intercepter avec try/catch et d'éviter que les erreurs passent inaperçues.
+
+Par exemple, si une requête SQL est incorrecte, PHP déclenche une exception qui peut être affichée ou traitée.
+
+En résumé : ce mode facilite la détection et la gestion des erreurs de base de données.
+2. Pourquoi le fichier .sqlite n'est-il pas versionné ?
+Le fichier .sqlite contient les données de la base de données, et non le code source de l'application.
+
+On ne le versionne généralement pas avec Git parce que :
+- Il contient des données locales qui peuvent changer pendant les tests.
+- Il peut être recréé automatiquement à partir du fichier schema.sql.
+- Il peut contenir des données personnelles ou confidentielles.
+- Le versionner provoquerait des modifications inutiles dans l'historique Git.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
