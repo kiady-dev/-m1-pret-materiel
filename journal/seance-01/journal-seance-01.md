@@ -75,7 +75,7 @@ Utilisez le code avec précaution.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : La navigation se replie lorsque la largeur de l'écran est inférieure à 992 px. À partir de 992 px, elle s'affiche normalement. Le seuil est commandé par la classe Bootstrap navbar-expand-lg, qui définit le breakpoint lg.
 
 ---
 
