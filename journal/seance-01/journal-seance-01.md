@@ -94,13 +94,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : 6 / 3
+- **Essai seul avant le prompt** : choix charte ITU 
+- **Prompt envoyé** : que me propose tu par rapport défis suivants
+- **Réponse retenue** : Pour ta partie 6, je te recommande le défi B : Charte ITU.
+- **Réponse rejetée ou modifiée** : 
+- **Vérification effectuée** : 
+- **Apprentissage** : J'ai appris qu'on pouvait modifier les couleurs ou le style d'une balise ou d'un composant juste a partir de la variable bootstrap dans le fichier style.css, nous ne sommes pas donc obligé de se contenter des styles originaux de bootstrap
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -110,16 +110,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Utilisation de form dans la partie detail | il ne fallait pas faire ca (legere incomprehension sur le sujet) | ajout de href pour la redirection vers le formulaire | bien lire le sujet avant de commencer quoi que ce soit |
 
 ---
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : apprension a l'aide de l'IA, notamment sur ce qu'il fallait faire
 - **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : aucune
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
@@ -136,55 +136,55 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+>  header : en tete de la page, contient notamment la barre de navigation / main : encadrer le contenu principal de la page, body : contient tout le contenu visible de la page, / footer : contient les elements du pied de la page
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> ameliore la lisibilité du formulaire
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> permet une largeur de responsive a 500px
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> container permet de se disposer au centre par rapport a la taille de l ecran tandis que container fluid permet d occuper toute la largeur de l ecran peu importe sa taille
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> cela depend de l ecriture c est a dire du niveau de priorite que l on donne a un composant ou une balise par exemple
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> c est important pour faciliter l amelioration du style ou du contenu d une page ou d une application web, et ca ne coute rien en general; malgre tout ca necessite un peu d apprentissage et de l habitude 
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Question à poser en début de séance 2** :
+- **Une notion maintenant claire** : la classe container de bootstrap permet de centrer du contenu peu importe la taille de l ecran
+- **Une notion encore floue** : les class bootstrap avec certaines valeurs comme mb-4 ou my-3 etc ne me sont pas encore tres clair surtout avec la notion de pixel que ca integre
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Afficher la navigation">
+- **Part du travail assistée par l'IA** (estimation en %) : 30 %
+- **Question à poser en début de séance 2** : quelle est la difference entre ecrire du code css et utiliser bootstrap
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☑ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☑ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☑ | ☐ |
+| Grille Bootstrap | ☐ | ☑ | ☐ | ☐ |
+| Tests responsive | ☐ | ☐ | ☐ | ☑ |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
+- ☑ Pages validées sans erreur
+- ☑ Numéro ETU renseigné en tête de journal
+- ☑ Journal placé dans `journal/seance-01/` du dépôt public
+- ☑ Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- ☑ Sources placées dans `seance-01/`, commits poussés
 - [ ] Tag `seance-01` créé et poussé
