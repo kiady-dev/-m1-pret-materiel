@@ -64,7 +64,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label for="equipement" class="form-label">Équipement</label>
         <select id="equipement" class="form-select" name="equipement">
         <?php foreach ($equipements as $eq): ?>
-            <option value="<?= (int) e($eq['id']) ?>"><?= e($eq['designation']) ?></option>
+            <option value="<?= (int) e($eq['id']) ?>" 
+            <?= isset($_GET['equipement']) && $_GET['equipement'] == $eq['id'] ? 'selected' : '' ?>>
+                <?= e($eq['designation']) ?>
+            </option>
         <?php endforeach; ?>
         </select>
         </div>
