@@ -1,3 +1,22 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements WHERE etat = "Disponible" ORDER BY reference')->fetchAll();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    // L'utilisateur a envoyé le formulaire.
+    // On traite les données ici.
+
+} else {
+
+    // L'utilisateur vient d'ouvrir la page.
+    // On affiche le formulaire ici.
+
+}
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -31,7 +50,7 @@
 
   <main class="container my-4">
     <h2>Nouveau prêt</h2>
-        <form action="#" method="post">
+        <form action="formulaire.php" method="post">
         <div class="mb-3">
             <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
             <input type="text" class="form-control" id="emprunteur" name="emprunteur" required>
@@ -44,10 +63,9 @@
         <div class="mb-3">
         <label for="equipement" class="form-label">Équipement</label>
         <select id="equipement" class="form-select" name="equipement">
-            <option value="VP-001">Vidéoprojecteur</option>
-            <option value="VP-002">Haut Parleur</option>
-            <option value="VP-003">Souris</option>
-            <option value="VP-004">Moniteur</option>
+        <?php foreach ($equipements as $eq): ?>
+            <option value="<?= (int) e($eq['id']) ?>"><?= e($eq['designation']) ?></option>
+        <?php endforeach; ?>
         </select>
         </div>
 
