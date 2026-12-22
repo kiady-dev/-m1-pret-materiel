@@ -6,8 +6,43 @@ $equipements = $pdo->query('SELECT * FROM equipements WHERE etat = "Disponible" 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    // L'utilisateur a envoyé le formulaire.
-    // On traite les données ici.
+    $emprunteur = trim($_POST['emprunteur'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $date_sortie = $_POST['date_sortie'] ?? '';
+    $date_retour = $_POST['date_retour'] ?? '';
+    $equipement_id = $_POST['equipement'] ?? '';
+
+    $erreurs = [];
+    if ($emprunteur === '') {
+        $erreurs[] = "Le nom de l'emprunteur est obligatoire.";
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erreurs[] = "L'adresse e-mail est invalide.";
+    }
+    if ($date_sortie === '' || $date_retour === '') {
+        $erreurs[] = "Les deux dates sont obligatoires.";
+
+    } elseif ($date_retour < $date_sortie) {
+        $erreurs[] = "La date de retour ne peut pas être antérieure à la date de sortie.";
+    }
+
+    if ($equipement_id === '' || !ctype_digit((string) $equipement_id)) {
+
+    $erreurs[] = "Veuillez sélectionner un équipement valide.";
+
+} else {
+
+    $stmt = $pdo->prepare(
+        "SELECT id FROM equipements
+         WHERE id = ? AND etat = 'Disponible'"
+    );
+
+    $stmt->execute([$equipement_id]);
+
+    if (!$stmt->fetch()) {
+        $erreurs[] = "Cet équipement n'existe pas ou n'est plus disponible.";
+    }
+}
 
 } else {
 
@@ -50,6 +85,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   <main class="container my-4">
     <h2>Nouveau prêt</h2>
+    <?php if (!empty($erreurs)): ?>
+
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                <?php foreach ($erreurs as $erreur): ?>
+                    <li><?= e($erreur) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+
+    <?php endif; ?>
         <form action="formulaire.php" method="post">
         <div class="mb-3">
             <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
