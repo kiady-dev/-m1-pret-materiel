@@ -62,7 +62,10 @@ On ne le versionne généralement pas avec Git parce que :
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : Les deux permettent d'afficher une valeur en PHP. La différence est simplement la syntaxe utilisée.
+- <?= ... ?> est une syntaxe courte qui équivaut à <?php echo ... ?>.
+- <?php echo ... ?> est la syntaxe classique pour afficher une valeur.
+(int) permet de convertir une valeur en nombre entier (integer).
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 

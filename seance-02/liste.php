@@ -1,3 +1,10 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -38,26 +45,31 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>VP-001</td><td>Vidéoprojecteur</td>
-          <td><span class="badge text-bg-success">Disponible</span></td>
-          <td><button type="button" class="btn btn-outline-info">Voir</button></td>
-        </tr>
-        <tr>
-          <td>VP-002</td><td>Haut Parleur</td>
-          <td><span class="badge text-bg-success">Disponible</span></td>
-          <td><button type="button" class="btn btn-outline-info">Voir</button></td>
-        </tr>
-        <tr>
-          <td>VP-003</td><td>Souris</td>
-          <td><span class="badge text-bg-danger">Prêté</span></td>
-          <td><button type="button" class="btn btn-outline-info">Voir</button></td>
-        </tr>
-        <tr>
-          <td>VP-004</td><td>Moniteur</td>
-          <td><span class="badge text-bg-warning">En panne</span></td>
-          <td><button type="button" class="btn btn-outline-info">Voir</button></td>
-        </tr>
+         <?php if (empty($equipements)): ?>
+          <tr>
+            <td colspan="4" class="text-center">Aucun équipement trouvé.</td>
+          </tr>
+  
+        <?php else: ?>
+        <?php foreach ($equipements as $eq): ?>
+          <tr>
+            <td><?= e($eq['reference']) ?></td>
+            <td><?= e($eq['designation']) ?></td>
+            <td>
+              <?php if ($eq['etat'] === 'Disponible'): ?>
+                <span class="badge text-bg-success"><?= e($eq['etat']) ?></span>
+            </td>
+            <td>
+              <?php elseif ($eq['etat'] === 'Prêté'): ?>
+                <span class="badge text-bg-warning"><?= e($eq['etat']) ?></span>
+              <?php else: ?>
+                <span class="badge text-bg-secondary"><?= e($eq['etat']) ?></span>
+              <?php endif; ?>
+            </td>
+            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+          </tr>
+        <?php endforeach; ?>
+        <?php endif; ?>
       </tbody>
     </table>
   </main>
