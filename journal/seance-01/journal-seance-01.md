@@ -18,11 +18,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | ☑ |
+| Formulaire HTML | ☐ | ☐ | ☑ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☑ | ☐ |
+| Grille Bootstrap | ☐ | ☑ | ☐ | ☐ |
+| Tests responsive | ☐ | ☐ | ☑ | ☐ |
 
 ---
 
@@ -32,9 +32,10 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
+| 15:03| 1 | Configuration pour la seance 01| Aucune | |
+| 15:40| 1 | Mise en place des pages html demandées avec remplissage des trous| Aucune | |
+| 16:00 | 2 | Remplissage du formulaire de pret | Aucune | |
+| 16:19 | 3 | Mise en place de bootstrap avec realisation des cahiers de charges | A eu du mal a trouvé les bonnes classes pour le CDC numero 3 | Demande a l'IA |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -85,11 +86,11 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 1
 
 - **Partie / niveau** : 3 / 2
-- **Essai seul avant le prompt** (durée, résultat) : 
- - **Réponse retenue** (résumé) : 
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Essai seul avant le prompt** (durée, résultat) : je n ai pas trop compris ce qu on veut en venir avec le cahier des charges numero 3
+ - **Réponse retenue** (résumé) : explication de ce qu'est une ligne rayée sur un tableau, ce qu'est le hover et l'etat affiché en pastille
+- **Réponse rejetée ou modifiée**, avec la raison : 
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : verification dans la documentation officielle de bootstrap, test sur navigateur
+- **Apprentissage** (une phrase, avec vos mots) : j'ai appris l'utilisation de class associé a une table et quels effets ou rendu ca a donné sur l'affichage
 
 ### Échange n° 2
 
