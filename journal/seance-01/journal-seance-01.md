@@ -6,9 +6,9 @@
 | **Nom et prénom** | RAHAMELOSON Kiady Ifaliana |
 | **Date** | 21/12/2026 |
 | **Durée réelle** | |
-| **Dépôt public** | |
+| **Dépôt public** | https://github.com/kiady-dev/-m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 22/12/2026 |
 
 ---
 

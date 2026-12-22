@@ -18,10 +18,10 @@
         <div class="collapse navbar-collapse" id="menuPrincipal">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="index.html">Accueil</a>
+                    <a class="nav-link active" aria-current="page" href="index.php">Accueil</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+                    <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
                 </li>
             </ul>
         </div>

@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Numéro ETU** | |
-| **Nom et prénom** | |
-| **Date** | |
+| **Numéro ETU** | ETU003290 |
+| **Nom et prénom** | RAHAMELOSON Kiady Ifaliana |
+| **Date** | 22/12/2026 |
 | **Durée réelle** | |
-| **Dépôt public** | |
+| **Dépôt public** | https://github.com/kiady-dev/-m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
 | **Système et version de PHP** | |

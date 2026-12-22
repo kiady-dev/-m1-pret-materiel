@@ -18,10 +18,10 @@
         <div class="collapse navbar-collapse" id="menuPrincipal">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="index.html">Accueil</a>
+                    <a class="nav-link active" aria-current="page" href="index.php">Accueil</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="liste.html">Equipements</a>
+                    <a class="nav-link" href="liste.php">Equipements</a>
                 </li>
             </ul>
         </div>
@@ -29,7 +29,7 @@
     </nav>
   </header>
 
-  <div> <a href="liste.html" class="btn btn-secondary m-3">← Retour à la liste</a> </div>
+  <div> <a href="liste.php" class="btn btn-secondary m-3">← Retour à la liste</a> </div>
 
   <main class="container my-4">
     <h2>Détail de l'équipement</h2>
