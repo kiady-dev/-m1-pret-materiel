@@ -11,6 +11,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $date_sortie = $_POST['date_sortie'] ?? '';
     $date_retour = $_POST['date_retour'] ?? '';
     $equipement_id = $_POST['equipement'] ?? '';
+    $remarques = trim($_POST['remarques'] ?? '');
+
 
     $erreurs = [];
     if ($emprunteur === '') {
@@ -41,6 +43,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$stmt->fetch()) {
         $erreurs[] = "Cet équipement n'existe pas ou n'est plus disponible.";
+    }
+}
+
+if (empty($erreurs)) {
+
+    try {
+
+        $pdo->beginTransaction();
+
+        $stmt = $pdo->prepare(
+            "INSERT INTO prets
+            (equipement_id, emprunteur, email, date_sortie,
+             date_retour_prevue, remarques)
+            VALUES (?, ?, ?, ?, ?, ?)"
+        );
+
+        $stmt->execute([
+            $equipement_id,
+            $emprunteur,
+            $email,
+            $date_sortie,
+            $date_retour,
+            $remarques
+        ]);
+
+        $stmt = $pdo->prepare(
+            "UPDATE equipements
+             SET etat = 'Prêté'
+             WHERE id = ? AND etat = 'Disponible'"
+        );
+
+        $stmt->execute([$equipement_id]);
+
+        if ($stmt->rowCount() !== 1) {
+            throw new Exception("Cet équipement n'est plus disponible.");
+        }
+
+        $pdo->commit();
+
+        header('Location: liste.php');
+        exit;
+
+    } catch (Exception $e) {
+
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+
+        $erreurs[] = "Impossible d'enregistrer le prêt.";
     }
 }
 
