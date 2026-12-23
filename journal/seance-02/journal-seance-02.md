@@ -73,7 +73,8 @@ On ne le versionne généralement pas avec Git parce que :
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : environ 9 lignes identiques pour l en tete, environ 19 lignes pour la navigation et 6 lignes pour le footer soit un total de 34 lignes identiques entre mes pages. 
+include et require servent à inclure un fichier PHP. La différence est que include génère un avertissement si le fichier est introuvable, tandis que require arrête l'exécution du programme. Le partage de variables entre fichiers est fragile car le fichier inclus dépend des variables définies dans le fichier principal. Un oubli ou un changement de nom peut provoquer un affichage incorrect. 
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
