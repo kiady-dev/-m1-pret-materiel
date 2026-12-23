@@ -88,12 +88,12 @@ Ces deux protections ne sont pas interchangeables : elles interviennent à des m
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | le formulaire ne peut se soumettre | oui |
+| E-mail invalide | le formulaire ne peut se soumettre | oui |
+| Retour antérieur à la sortie | le formulaire ne peut se soumettre | oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | redirection vers liste.php | oui |
+| Actualisation (F5) après enregistrement | recharge seulement la page de liste | oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | le formulaire ne peut pas se soumettre | oui |
 
 ---
 
@@ -143,7 +143,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : teste sur navigateur
 - **Apprentissage** : j ai appris une autre facon dont on pouvait ecrire une condition et c est plus simple avec la fonction isset de php
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+- **Partie / niveau** : 7/3
+- **Essai seul avant le prompt** : 12min, 
+- **Prompt envoyé** : comment faire rediriger la page avec l id sur l url
+- **Réponse retenue** :    header('Location: detail.php?id=' . (int) $pret['equipement_id']);
+- **Réponse rejetée ou modifiée** : 
+- **Vérification effectuée** : teste sur navigateur
+- **Apprentissage** : j ai appris qu il fallait faire mettre un point pour la concatenation pour pouvoir coller un texte avec une variable
 
 ---
 
@@ -159,10 +165,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Bien lu et apprehender la demande, puis a l aide des code et de l apprentissage 
+- **Résultat** (captures dans `journal/seance-02/captures/`) : 
+- **Limites constatées** : 
 
 ---
 
@@ -170,59 +176,59 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> get sert a recuprer ou afficher des informations, tandis que post permet d envoyer des donnees au serveur pour effectuer une action
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> une requete preparer permet de separer les donnees envoyer par les utilisateurs au requetes sql
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> permet d eviter le navigateur d interpreter des requetes user comme du js ou du html  
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> pour eviter de rester dans cette meme page et effectuer un nouveau renvoie de formulaire qui pourrait dupliquer des donnees dans la base de données par exemple
 
 **5. Différence entre `include` et `require`**
 
-> 
+> les 2 permettent a chcun d integrer le contenu d un fichier php vers un autre fichier, la difference qu include continue l execution mais affiche juste un erreur si le fichier a inclure n existe pas tandis que require arrete tout de suite l execution 
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> il serait preferable d organiser les fichiers dans des repertoire distinct selon leur roles
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : qu il faut toujours faire une requete preparer plutot que de concatener pour eviter les injections sql 
+- **Une notion encore floue** : des syntaxes dont je ne suis pas encore au courant
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 35 %
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 3** :
+  1. bien savoir placer foreach
+  2. bien savoir placer la balise form 
+  3. 
+- **Question à poser en début de séance 3** : comment faire pour mieux organiser l application
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☑ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☑ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☑ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☑ | ☐ | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | ☑ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- ☑ `php init.php` recrée la base sans erreur
+- ☑ Numéro ETU renseigné en tête de journal
+- ☑ Journal placé dans `journal/seance-02/` du dépôt public
+- ☑ Captures dans `journal/seance-02/captures/`
+- ☑ Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- ☑ Tag `seance-02` créé et poussé
