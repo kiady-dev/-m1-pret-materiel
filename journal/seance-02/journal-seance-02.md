@@ -78,9 +78,7 @@ include et require servent à inclure un fichier PHP. La différence est que inc
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse : La concaténation directe de la valeur saisie dans la requête SQL permet à l'utilisateur de modifier sa structure. En saisissant ' OR '1'='1, il ajoute une condition toujours vraie. La requête retourne alors tous les équipements au lieu de filtrer les résultats. C'est une injection SQL. Sans échappement, le navigateur interprète la balise script enregistrée dans le nom de l'emprunteur et exécute le JavaScript. Cela démontre une vulnérabilité XSS.
-Après avoir remis la fonction e(), les caractères spéciaux sont convertis en entités HTML. Le script est alors affiché comme du texte et n'est plus exécuté.
-Une requête préparée protège les requêtes SQL contre les injections SQL en séparant les instructions SQL des valeurs fournies par l'utilisateur. L'échappement HTML protège l'affichage des données contre les attaques XSS en transformant les caractères spéciaux pour qu'ils soient interprétés comme du texte.
+> Réponse : Une requête préparée protège les requêtes SQL contre les injections SQL en séparant les instructions SQL des valeurs fournies par l'utilisateur. L'échappement HTML protège l'affichage des données contre les attaques XSS en transformant les caractères spéciaux pour qu'ils soient interprétés comme du texte.
 
 Ces deux protections ne sont pas interchangeables : elles interviennent à des moments différents et protègent contre des vulnérabilités différentes. Une application sécurisée doit donc utiliser les requêtes préparées pour communiquer avec la base de données et l'échappement HTML pour afficher les données dans une page web.
 
@@ -103,19 +101,21 @@ Ces deux protections ne sont pas interchangeables : elles interviennent à des m
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) : 
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : $sql = "SELECT * FROM equipements WHERE designation = '$q' ORDER BY reference";
+- **Recherche normale** (valeur saisie et résultat) : ordinateur
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : SELECT * FROM equipements
+WHERE designation = '' OR '1'='1'
+ORDER BY reference;, tous les equiments afficher, '1'='1' est toujours vrai, on a donc reussi a modifier la requete sql
+- **Correction appliquée** (copiez la ligne de code) : $stmt = $pdo->prepare("SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference");
+- **Résultat après correction** : apres la recherche ' OR '1'='1, aucun equipement ne correspond a ca
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : <?= $pret['emprunteur'] ?>
+- **Valeur enregistrée** : <script>alert('XSS')</script>
+- **Comportement observé dans la page** : une fenetre apparait avec le message xss
+- **Explication** : Le navigateur interprete le contenu enregistré comme du code JavaScript 
+- **Correction appliquée et résultat** : <?= e($pret['emprunteur']) ?>, le navigateur affiche <script>alert('XSS')</script> comme du texte apres correction
 
 ---
 
@@ -125,23 +125,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : 1/1
+- **Essai seul avant le prompt** (durée, résultat) : 5min, aucun resultat
+- **Prompt envoyé** : pourrais tu me donné un cours script de connexion a une base de donnee sqlite en php
+- **Réponse retenue** (résumé) : il m a donné le code et j ai pu compparer a partir de ce qu il y avait dans le tp
 - **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : relecture de code, et apprentissage
+- **Apprentissage** (une phrase, avec vos mots) : j ai appris a ne pas tout de suite envoyer le code betement a l ia mais trouver une autre alternative pour que moi aussi je puisse comprendre
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : 3/2
+- **Essai seul avant le prompt** : 10min, 
+- **Prompt envoyé** : quel code me permet d obtenir la preselection dans une selection
+- **Réponse retenue** : <?= isset($_GET['equipement']) && $_GET['equipement'] == $eq['id'] ? 'selected' : '' ?>>
+- **Réponse rejetée ou modifiée** : 
+- **Vérification effectuée** : teste sur navigateur
+- **Apprentissage** : j ai appris une autre facon dont on pouvait ecrire une condition et c est plus simple avec la fonction isset de php
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
