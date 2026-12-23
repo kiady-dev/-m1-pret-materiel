@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☑ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☑ | ☐ | ☐ |
+| Requêtes préparées | ☐ | ☑ | ☐ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☑ | ☐ | ☐ |
+| Échappement et failles XSS | ☑ | ☐ | ☐ | ☐ |
 
 ---
 
@@ -31,9 +31,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
+| 14:00 | 1 | Preparation et remplissage des trous | Je ne savais pas quoi remplir notamment avec les scripts php | J ai du me documenter a l aide de l ia |
+| 15:00 | 2 | remplissage trou de la page liste.php et ajout de la pastille de couleur | se documenter sur comment on fait une condtion sur php | recherche sur internet |
+| 20:00 | 3 | Realisation des cahiers de charges | je ne savais pas comment faire pour la preselection | j ai du demander a l ia |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -69,7 +69,7 @@ On ne le versionne généralement pas avec Git parce que :
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Rien ne se passe a l actualisation apres un enregistrement; ca actualise seulement la page de liste. Non le resultat ne sera pas le meme sans redirection   
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
