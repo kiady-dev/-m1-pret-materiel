@@ -2,7 +2,14 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements WHERE etat = "Disponible"')->fetchAll();
+
+$q = trim($_GET['q'] ?? '');
+
+$stmt = $pdo->prepare( "SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference");
+
+$stmt->execute(['%' . $q . '%']);
+
+$equipements = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $titre = "Liste des équipements";
 require __DIR__ . '/inc/header.php';
@@ -10,6 +17,25 @@ require __DIR__ . '/inc/header.php';
 
   <main class="container my-4">
     <h2>Équipements</h2>
+      <form method="GET" action="liste.php" class="mb-3">
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="q"
+                    class="form-control"
+                    placeholder="Rechercher un équipement..."
+                    value="<?= e($q) ?>"
+                >
+
+                <button type="submit" class="btn btn-primary">
+                    Rechercher
+                </button>
+
+                <a href="liste.php" class="btn btn-secondary">
+                    Réinitialiser
+                </a>
+            </div>
+        </form>
     <table class="table table-striped table-hover">
       <thead>
         <tr>

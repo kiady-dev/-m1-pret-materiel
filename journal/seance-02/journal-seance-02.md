@@ -78,7 +78,11 @@ include et require servent à inclure un fichier PHP. La différence est que inc
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : La concaténation directe de la valeur saisie dans la requête SQL permet à l'utilisateur de modifier sa structure. En saisissant ' OR '1'='1, il ajoute une condition toujours vraie. La requête retourne alors tous les équipements au lieu de filtrer les résultats. C'est une injection SQL. Sans échappement, le navigateur interprète la balise script enregistrée dans le nom de l'emprunteur et exécute le JavaScript. Cela démontre une vulnérabilité XSS.
+Après avoir remis la fonction e(), les caractères spéciaux sont convertis en entités HTML. Le script est alors affiché comme du texte et n'est plus exécuté.
+Une requête préparée protège les requêtes SQL contre les injections SQL en séparant les instructions SQL des valeurs fournies par l'utilisateur. L'échappement HTML protège l'affichage des données contre les attaques XSS en transformant les caractères spéciaux pour qu'ils soient interprétés comme du texte.
+
+Ces deux protections ne sont pas interchangeables : elles interviennent à des moments différents et protègent contre des vulnérabilités différentes. Une application sécurisée doit donc utiliser les requêtes préparées pour communiquer avec la base de données et l'échappement HTML pour afficher les données dans une page web.
 
 ---
 
@@ -99,7 +103,7 @@ include et require servent à inclure un fichier PHP. La différence est que inc
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
+- **Requête avec concaténation** (copiez la ligne de code) : 
 - **Recherche normale** (valeur saisie et résultat) :
 - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
 - **Correction appliquée** (copiez la ligne de code) :
